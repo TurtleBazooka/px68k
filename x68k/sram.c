@@ -14,7 +14,7 @@
 // ------------------------------------------------------------------------------
 
 #include	"common.h"
-#include	"dosio.h"
+#include	"fileio.h"
 #include	"prop.h"
 #include	"winx68k.h"
 #include	"sysport.h"

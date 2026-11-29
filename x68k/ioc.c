@@ -3,7 +3,7 @@
 // ---------------------------------------------------------------------------------------
 
 #include "common.h"
-#include "dosio.h"
+#include "fileio.h"
 #include "ioc.h"
 
 	uint8_t	IOC_IntStat = 0;

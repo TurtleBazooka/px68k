@@ -35,7 +35,7 @@ by kameya 2022/11/02
 #endif
 
 #include "common.h"
-#include "dosio.h"
+#include "fileio.h"
 #include "mkcgrom.h"
 
 #define FONT_PATH16 "./KH-Dot-Kagurazaka-16.ttf"//16x16 第一候補

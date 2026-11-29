@@ -23,7 +23,7 @@
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include	"windows.h"
+//#include	"windows.h"
 #include	"common.h"
 #include	"dswin.h"
 #include	"prop.h"

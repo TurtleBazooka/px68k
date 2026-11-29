@@ -1,5 +1,5 @@
 #include "common.h"
-#include "dosio.h"
+#include "fileio.h"
 #include "fdc.h"
 #include "fdd.h"
 #include "disk_d88.h"

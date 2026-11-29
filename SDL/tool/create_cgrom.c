@@ -6,7 +6,7 @@
 */
 
 #include "common.h"
-#include "dosio.h"
+#include "fileio.h"
 #include "mkcgrom.h"
 
 #include "kanjiconv.c"
@@ -36,7 +36,7 @@ main(int argc, char *argv[]){
   {
 
    // Saving Fonts File
-   FILE *fp;
+   FILEH fp;
    fp = File_CreateCurDir((char *)MKFONTFILE, FTYPE_BETA);
    if(fp)
    {

@@ -7,7 +7,7 @@ extern "C" {
 
 #include "SDL3/SDL.h"
 #include "common.h"
-#include "dosio.h"
+#include "fileio.h"
 #include "timer.h"
 #include "keyboard.h"
 #include "prop.h"

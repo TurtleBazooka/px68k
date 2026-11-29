@@ -15,7 +15,7 @@
 #include "winui.h"
 #include "x68kmemory.h"
 #include "irqh.h"
-#include "dosio.h"
+#include "fileio.h"
 
 
 	/* for CoreMIDI */

@@ -7,7 +7,7 @@
 // -----------------------------------------------------------
 
 #include "common.h"
-#include "dosio.h"
+#include "fileio.h"
 #include "prop.h"
 #include "status.h"
 #include "ioc.h"

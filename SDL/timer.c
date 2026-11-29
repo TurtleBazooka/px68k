@@ -4,8 +4,9 @@
 #include <unistd.h>
 #include "common.h"
 #include "crtc.h"
-#include "mfp.h"
+//#include "mfp.h"
 #include "winx68k.h"
+#include "fileio.h"
 
 uint64_t	timercnt = 0;
 uint64_t	tick = 0;

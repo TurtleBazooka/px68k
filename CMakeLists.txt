@@ -140,10 +140,6 @@ set(x68k_sources
   x68k/bg.c
   x68k/adpcm.c
   x68k/mercury.c
-#  x68k/midi.c
-  win32api/dosio.c
-  win32api/fake.c
-  win32api/peace.c
 )
 
 if(YMFM)
@@ -196,6 +192,7 @@ if(SDL2)
   SDL/SDL2/windraw.c
   SDL/SDL2/GamePad.c
   SDL/SDL2/dswin.c
+  SDL/SDL2/fileio.c
   )
   list(APPEND SDL_INCLUDE_DIR
   SDL/SDL2
@@ -207,6 +204,7 @@ else()
   SDL/SDL3/GamePad.c
   SDL/SDL3/SoundCtrl.c
   SDL/SDL3/menudraw.c
+  SDL/SDL3/fileio.c
   )
   list(APPEND SDL_INCLUDE_DIR
   SDL/SDL3
@@ -276,7 +274,6 @@ include_directories(
     m68000
     m68000/c68k
     x68k
-    win32api
     fmgen
 	ymfm/src
     SDL

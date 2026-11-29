@@ -36,7 +36,7 @@
 #include "keyboard.h"
 #include "mfp.h"
 #include "windraw.h"
-#include "dosio.h"
+#include "fileio.h"
 
 // key input buffer
 uint8_t	KeyBufWP;

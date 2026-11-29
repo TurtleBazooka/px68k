@@ -8,7 +8,7 @@
 #include "winui.h"
 #include "x68kmemory.h"
 #include "irqh.h"
-#include "dosio.h"
+#include "fileio.h"
 
 // for Win API
 
@@ -86,6 +86,10 @@ static uint8_t EXCV_GMRESET[] = { 0xf0, 0x7e, 0x7f, 0x09, 0x01, 0xf7};
 static uint8_t EXCV_GSRESET[] = { 0xf0, 0x41, 0x10, 0x42, 0x12, 0x40, 0x00, 0x7f, 0x00, 0x41, 0xf7};
 static uint8_t EXCV_XGRESET[] = { 0xf0, 0x43, 0x10, 0x4C, 0x00, 0x00, 0x7E, 0x00, 0xf7};
 
+extern uint32_t midiOutGetNumDevs();
+extern uint32_t midiOutGetDevCapsA(uint32_t, LPMIDIOUTCAPS, uint32_t);
+extern uint32_t midiInGetNumDevs();
+extern uint32_t midiInGetDevCapsA(uint32_t, LPMIDIINCAPS, uint32_t);
 
 /*
  Exception(割り込み)
@@ -270,6 +274,14 @@ midOutChg(uint32_t port_no, uint32_t bank)
   MIDI in CallBack
 */
 
+#define MIDI_CLOSE		962
+#define MIDI_OPEN		961
+#define MIDI_DATA		963
+#define MIDI_MOREDATA	972
+#define MIDI_LONGDATA	964
+#define MIDI_ERROR		965
+#define MIDI_LONGERROR	966
+
 void
 midIn_CallBack(HMIDIIN hMidiIn, uint32_t wMsg, uint32_t dwInstance, uint32_t dwParam1, uint32_t dwParam2)
 {
@@ -318,6 +330,12 @@ midIn_CallBack(HMIDIIN hMidiIn, uint32_t wMsg, uint32_t dwInstance, uint32_t dwP
 	 }
 	}
     break;
+   case MIDI_CLOSE;
+   case MIDI_OPEN;
+   case MIDI_MOREDATA;
+   case MIDI_LONGDATA;
+   case MIDI_ERROR;
+   case MIDI_LONGERROR;
    default:
     break;
   }

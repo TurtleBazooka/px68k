@@ -200,7 +200,7 @@ endif
 endif
 endif
 
-EXTRA_INCLUDES= -I./SDL -I./x68k -I./win32api $(SDL_INCLUDE) $(FLUID_INCLUDE) $(SDL_TTF_INC)
+EXTRA_INCLUDES= -I./SDL -I./x68k $(SDL_INCLUDE) $(FLUID_INCLUDE) $(SDL_TTF_INC)
 
 CXXDEBUGFLAGS= $(CDEBUGFLAGS)
 
@@ -237,17 +237,18 @@ ifdef SDL2
 SDLOBJS += SDL/SDL2/windraw.o SDL/SDL2/GamePad.o SDL/SDL2/dswin.o
 SDLCXXOBJS += SDL/SDL2/winx68k.o
 EXTRA_INCLUDES += -I./SDL/SDL2
+FILEIOOBJ = SDL/SDL2/fileio.o
 else
 SDLOBJS += SDL/SDL3/windraw.o SDL/SDL3/GamePad.o SDL/SDL3/SoundCtrl.o SDL/SDL3/menudraw.o
 SDLCXXOBJS += SDL/SDL3/winx68k.o
 EXTRA_INCLUDES += -I./SDL/SDL3
+FILEIOOBJ = SDL/SDL3/fileio.o
 endif
 
 
-WIN32APIOBJS= win32api/dosio.o win32api/fake.o win32api/peace.o
 CGROMOBJS=	SDL/mkcgrom.o SDL/tool/create_cgrom.o
 
-COBJS=		$(X68KOBJS) $(SDLOBJS) $(WIN32APIOBJS) $(CPUOBJS) $(M68KOBJS) $(MIDIOBJS)
+COBJS=		$(X68KOBJS) $(SDLOBJS) $(CPUOBJS) $(M68KOBJS) $(MIDIOBJS) $(FILEIOOBJ)
 CXXOBJS=	$(FMGENOBJS) $(SDLCXXOBJS)
 
 CSRCS=		$(COBJS:.o=.c)
@@ -261,7 +262,7 @@ OBJDIR		= obj
 OBJS		 = $(addprefix $(OBJDIR)/, $(COBJS))
 OBJS		+= $(addprefix $(OBJDIR)/, $(CXXOBJS))
 
-MKCGROMOBJS	  = $(addprefix $(OBJDIR)/, $(WIN32APIOBJS))
+MKCGROMOBJS	  = $(addprefix $(OBJDIR)/, $(FILEIOOBJ))
 MKCGROMOBJS	 += $(addprefix $(OBJDIR)/, $(CGROMOBJS))
 
 OBJDIRS		= $(OBJDIR) $(OBJDIR)/m68000 $(OBJDIR)/m68000/c68k $(OBJDIR)/m68000/Musashi $(OBJDIR)/m68000/Musashi/softfloat \

@@ -33,6 +33,7 @@
 #include "keyboard.h"
 #include "prop.h"
 #include "x68kmemory.h"
+#include "fileio.h"
 
 #ifndef SDL2
 #include "SDL3/SDL.h"

@@ -9,7 +9,7 @@
 
 #include	"common.h"
 #include	"x68kmemory.h"
-#include	"dosio.h"
+#include	"fileio.h"
 #include	"prop.h"
 #include	"winx68k.h"
 #include	"scsi.h"
@@ -938,14 +938,14 @@ uint32_t Get_FileSize(uint8_t SCSI_ID)
 		return FALSE;
 	}
 
-	uint32_t size = File_Seek(fp, 0, FSEEK_END);
-	if (size == 0xffffffff){//Error
+	int64_t size = File_Seek(fp, 0, FSEEK_END);
+	if (size < 0){//Error
 		File_Close(fp);
 		return FALSE;
 	}
 
 	File_Close(fp);
-	return size;
+	return (uint32_t)size;
 
 }
 

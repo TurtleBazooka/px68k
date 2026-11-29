@@ -1,10 +1,6 @@
 #ifndef winx68k_common_h
 #define winx68k_common_h
 
-#ifdef _WIN32
-#include "windows.h"
-#endif
-
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
@@ -12,8 +8,31 @@
 #include <time.h>
 #include <sched.h>
 
-#ifndef _WIN32
-#include "../win32api/windows.h"
+#ifdef _WIN32
+#include "windows.h"
+#else
+#include <sys/param.h>
+#include <stdlib.h>
+/*
+#include <stdarg.h>
+#include <stddef.h>
+#include <time.h>
+#include <limits.h>
+#include <errno.h>
+#include <assert.h>
+*/
+#endif
+
+#ifndef	MAX_PATH
+#define	MAX_PATH	MAXPATHLEN
+#endif
+
+#ifndef	INLINE
+#define	INLINE	static inline
+#endif
+
+#ifndef	BOOL
+typedef	int		BOOL;
 #endif
 
 #ifdef __APPLE__

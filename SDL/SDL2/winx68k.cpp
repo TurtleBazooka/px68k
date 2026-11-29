@@ -10,7 +10,7 @@ extern "C" {
 //#include "SDL2/SDL_opengles2.h"
 //#endif
 #include "common.h"
-#include "dosio.h"
+#include "fileio.h"
 #include "timer.h"
 #include "keyboard.h"
 #include "prop.h"

@@ -31,7 +31,7 @@ CyberStick(Analog)
 #include "GamePad.h"
 #include "winui.h"
 #include "keyboard.h"
-#include "dosio.h"
+#include "fileio.h"
 
 #if defined(ANDROID) || TARGET_OS_IPHONE
 #include "mouse.h"

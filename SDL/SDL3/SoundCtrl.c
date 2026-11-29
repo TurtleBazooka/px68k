@@ -8,7 +8,6 @@
 #include	"SDL3/SDL.h"
 #include	"SDL3/SDL_audio.h"
 
-#include	"windows.h"
 #include	"common.h"
 #include	"SoundCtrl.h"
 #include	"prop.h"

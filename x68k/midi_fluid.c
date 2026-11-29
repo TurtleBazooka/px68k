@@ -13,7 +13,7 @@
 #include "prop.h"
 #include "winui.h"
 #include "irqh.h"
-#include "dosio.h"
+#include "fileio.h"
 
 // for each machine.
 // for Fluidsynth MIDI Library
