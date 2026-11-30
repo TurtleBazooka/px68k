@@ -206,9 +206,9 @@ set_dir:
 	return 0;
 }
 
-// Mem serch String → return:buf
+// Mem Search String → return:buf
 uint32_t
-GetPrivateProfileString(const char* title, const char* key, const char* defvalue, 
+SeachPara_String(const char* title, const char* key, const char* defvalue, 
 						char* buf, uint32_t len, const char* buff)
 {
 	if (title == NULL || key == NULL || buff == NULL){
@@ -242,15 +242,15 @@ GetPrivateProfileString(const char* title, const char* key, const char* defvalue
 	}
 	return(uint32_t)strlen(buf);
 }
-// Mem serch Int.
+// Mem Search Int.
 uint32_t
-GetPrivateProfileInt(const char* title, const char* key, int32_t defvalue, const char* buff)
+SeachPara_Int(const char* title, const char* key, int32_t defvalue, const char* buff)
 {
 	char	buf[CFGLEN];
 	char	defv[20];
 
 	snprintf(defv, sizeof(defv), "%d\n", defvalue);// default value
-	uint32_t ret = GetPrivateProfileString(title,key,defv,buf,sizeof(buf),buff);//文字列で取り出す
+	uint32_t ret = SeachPara_String(title,key,defv,buf,sizeof(buf),buff);//文字列で取り出す
 
 	if(ret!=0){
 	  int32_t value;
@@ -275,142 +275,142 @@ void LoadConfig(void)
 	 p6logd("Load config Error.\n");
 	}
 
-	Config.MenuLanguage = (int32_t)GetPrivateProfileInt((const char*)ini_title, "MenuLanguage", 0, buff);
-	Config.DisplayNo = (int32_t)GetPrivateProfileInt((const char*)ini_title, "DisplayNo", 0, buff);
-	Config.WinPosX = (int32_t)GetPrivateProfileInt((const char*)ini_title, "WinPosX", 50, buff);
-	Config.WinPosY = (int32_t)GetPrivateProfileInt((const char*)ini_title, "WinPosY", 50, buff);
-	Config.FrameRate = (uint8_t)GetPrivateProfileInt((const char*)ini_title, "FrameRate", 7, buff);
+	Config.MenuLanguage = (int32_t)SeachPara_Int((const char*)ini_title, "MenuLanguage", 0, buff);
+	Config.DisplayNo = (int32_t)SeachPara_Int((const char*)ini_title, "DisplayNo", 0, buff);
+	Config.WinPosX = (int32_t)SeachPara_Int((const char*)ini_title, "WinPosX", 50, buff);
+	Config.WinPosY = (int32_t)SeachPara_Int((const char*)ini_title, "WinPosY", 50, buff);
+	Config.FrameRate = (uint8_t)SeachPara_Int((const char*)ini_title, "FrameRate", 7, buff);
 	if (!Config.FrameRate) Config.FrameRate = 7;
 	Config.ram_size = (int32_t)(Memory_ReadB(0xed0009) & 0xf0)>>4; // from SRAM
-	GetPrivateProfileString((const char*)ini_title, "StartDir", "", buf, MAX_PATH, buff);
+	SeachPara_String((const char*)ini_title, "StartDir", "", buf, MAX_PATH, buff);
 	if (buf[0] != 0)
 		strncpy(filepath, buf, sizeof(filepath));
 	else
 		filepath[0] = 0;
 
-	Config.OPM_VOL = GetPrivateProfileInt((const char*)ini_title, "OPM_Volume", 12, buff);
-	Config.PCM_VOL = GetPrivateProfileInt((const char*)ini_title, "PCM_Volume", 15, buff);
-	Config.MCR_VOL = GetPrivateProfileInt((const char*)ini_title, "MCR_Volume", 13, buff);
-	Config.SampleRate = GetPrivateProfileInt((const char*)ini_title, "SampleRate", 44100, buff);
-	Config.BufferSize = GetPrivateProfileInt((const char*)ini_title, "BufferSize", 50, buff);
+	Config.OPM_VOL = SeachPara_Int((const char*)ini_title, "OPM_Volume", 12, buff);
+	Config.PCM_VOL = SeachPara_Int((const char*)ini_title, "PCM_Volume", 15, buff);
+	Config.MCR_VOL = SeachPara_Int((const char*)ini_title, "MCR_Volume", 13, buff);
+	Config.SampleRate = SeachPara_Int((const char*)ini_title, "SampleRate", 44100, buff);
+	Config.BufferSize = SeachPara_Int((const char*)ini_title, "BufferSize", 50, buff);
 
-	Config.MouseSpeed = GetPrivateProfileInt((const char*)ini_title, "MouseSpeed", 10, buff);
+	Config.MouseSpeed = SeachPara_Int((const char*)ini_title, "MouseSpeed", 10, buff);
 
-	GetPrivateProfileString((const char*)ini_title, "FDDStatWin", "1", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "FDDStatWin", "1", buf, sizeof(buf), buff);
 	Config.WindowFDDStat = solveBOOL(buf);
-	GetPrivateProfileString((const char*)ini_title, "FDDStatFullScr", "1", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "FDDStatFullScr", "1", buf, sizeof(buf), buff);
 	Config.FullScrFDDStat = solveBOOL(buf);
 
-	GetPrivateProfileString((const char*)ini_title, "DSAlert", "1", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "DSAlert", "1", buf, sizeof(buf), buff);
 	Config.DSAlert = solveBOOL(buf);
-	GetPrivateProfileString((const char*)ini_title, "SoundLPF", "1", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "SoundLPF", "1", buf, sizeof(buf), buff);
 	Config.Sound_LPF = solveBOOL(buf);
-	Config.CPU_Emu = GetPrivateProfileInt((const char*)ini_title, "M68000_Emu", 0, buff);
-	GetPrivateProfileString((const char*)ini_title, "MIDI_SW", "1", buf, sizeof(buf), buff);
+	Config.CPU_Emu = SeachPara_Int((const char*)ini_title, "M68000_Emu", 0, buff);
+	SeachPara_String((const char*)ini_title, "MIDI_SW", "1", buf, sizeof(buf), buff);
 	Config.MIDI_SW = solveBOOL(buf);
-	GetPrivateProfileString((const char*)ini_title, "MIDI_Reset", "0", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "MIDI_Reset", "0", buf, sizeof(buf), buff);
 	Config.MIDI_Reset = solveBOOL(buf);
-	Config.MIDI_Type = GetPrivateProfileInt((const char*)ini_title, "MIDI_Type", 1, buff);
-	Config.MIDI_Bank = GetPrivateProfileInt((const char*)ini_title, "MIDI_Bank", 0, buff);
-	GetPrivateProfileString((const char*)ini_title, "JoySwap", "0", buf, sizeof(buf), buff);
+	Config.MIDI_Type = SeachPara_Int((const char*)ini_title, "MIDI_Type", 1, buff);
+	Config.MIDI_Bank = SeachPara_Int((const char*)ini_title, "MIDI_Bank", 0, buff);
+	SeachPara_String((const char*)ini_title, "JoySwap", "0", buf, sizeof(buf), buff);
 	Config.JoySwap = solveBOOL(buf);
 
-	GetPrivateProfileString((const char*)ini_title, "JoyKey", "0", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "JoyKey", "0", buf, sizeof(buf), buff);
 	Config.JoyKey = solveBOOL(buf);
-	GetPrivateProfileString((const char*)ini_title, "JoyKeyReverse", "0", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "JoyKeyReverse", "0", buf, sizeof(buf), buff);
 	Config.JoyKeyReverse = solveBOOL(buf);
-	GetPrivateProfileString((const char*)ini_title, "JoyKeyJoy2", "0", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "JoyKeyJoy2", "0", buf, sizeof(buf), buff);
 	Config.JoyKeyJoy2 = solveBOOL(buf);
-	GetPrivateProfileString((const char*)ini_title, "SRAMBootWarning", "1", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "SRAMBootWarning", "1", buf, sizeof(buf), buff);
 	Config.SRAMWarning = solveBOOL(buf);
 
-	GetPrivateProfileString((const char*)ini_title, "WinDrvLFN", "1", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "WinDrvLFN", "1", buf, sizeof(buf), buff);
 	Config.LongFileName = solveBOOL(buf);
-	GetPrivateProfileString((const char*)ini_title, "WinDrvFDD", "1", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "WinDrvFDD", "1", buf, sizeof(buf), buff);
 	Config.WinDrvFD = solveBOOL(buf);
 
-	Config.WinStrech = GetPrivateProfileInt((const char*)ini_title, "WinStretch", 1, buff);
+	Config.WinStrech = SeachPara_Int((const char*)ini_title, "WinStretch", 1, buff);
 
-	GetPrivateProfileString((const char*)ini_title, "DSMixing", "0", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "DSMixing", "0", buf, sizeof(buf), buff);
 	Config.DSMixing = solveBOOL(buf);
 
-	Config.XVIMode = (uint8_t)GetPrivateProfileInt((const char*)ini_title, "XVIMode", 0, buff);
+	Config.XVIMode = (uint8_t)SeachPara_Int((const char*)ini_title, "XVIMode", 0, buff);
 
-	GetPrivateProfileString((const char*)ini_title, "CDROM_ASPI", "1", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "CDROM_ASPI", "1", buf, sizeof(buf), buff);
 	Config.CDROM_ASPI = solveBOOL(buf);
-	Config.CDROM_SCSIID = (uint8_t)GetPrivateProfileInt((const char*)ini_title, "CDROM_SCSIID", 6, buff);
-	Config.CDROM_ASPI_Drive = (uint8_t)GetPrivateProfileInt((const char*)ini_title, "CDROM_ASPIDrv", 0, buff);
-	Config.CDROM_IOCTRL_Drive = (uint8_t)GetPrivateProfileInt((const char*)ini_title, "CDROM_CTRLDrv", 16, buff);
-	GetPrivateProfileString((const char*)ini_title, "CDROM_Enable", "1", buf, sizeof(buf), buff);
+	Config.CDROM_SCSIID = (uint8_t)SeachPara_Int((const char*)ini_title, "CDROM_SCSIID", 6, buff);
+	Config.CDROM_ASPI_Drive = (uint8_t)SeachPara_Int((const char*)ini_title, "CDROM_ASPIDrv", 0, buff);
+	Config.CDROM_IOCTRL_Drive = (uint8_t)SeachPara_Int((const char*)ini_title, "CDROM_CTRLDrv", 16, buff);
+	SeachPara_String((const char*)ini_title, "CDROM_Enable", "1", buf, sizeof(buf), buff);
 	Config.CDROM_Enable = solveBOOL(buf);
 
-	GetPrivateProfileString((const char*)ini_title, "SSTP_Enable", "0", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "SSTP_Enable", "0", buf, sizeof(buf), buff);
 	Config.SSTP_Enable = solveBOOL(buf);
-	Config.SSTP_Port = GetPrivateProfileInt((const char*)ini_title, "SSTP_Port", 11000, buff);
+	Config.SSTP_Port = SeachPara_Int((const char*)ini_title, "SSTP_Port", 11000, buff);
 
-	GetPrivateProfileString((const char*)ini_title, "ToneMapping", "0", buf, sizeof(buf), buff);
+	SeachPara_String((const char*)ini_title, "ToneMapping", "0", buf, sizeof(buf), buff);
 	Config.ToneMap = solveBOOL(buf);
-	GetPrivateProfileString((const char*)ini_title, "ToneMapFile", "", buf, MAX_PATH, buff);
+	SeachPara_String((const char*)ini_title, "ToneMapFile", "", buf, MAX_PATH, buff);
 	if (buf[0] != 0)
 		strcpy((char *)Config.ToneMapFile, buf);
 	else
 		Config.ToneMapFile[0] = 0;
 
-	GetPrivateProfileString((const char*)ini_title, "SoundFontFile", "", buf, MAX_PATH, buff);
+	SeachPara_String((const char*)ini_title, "SoundFontFile", "", buf, MAX_PATH, buff);
 	if (buf[0] != 0)
 		strcpy((char *)Config.SoundFontFile, buf);
 	else
 		Config.SoundFontFile[0] = 0;
 
-	Config.MIDIDelay = GetPrivateProfileInt((const char*)ini_title, "MIDIDelay", Config.BufferSize*5, buff);
-	Config.MIDIAutoDelay = GetPrivateProfileInt((const char*)ini_title, "MIDIAutoDelay", 1, buff);
+	Config.MIDIDelay = SeachPara_Int((const char*)ini_title, "MIDIDelay", Config.BufferSize*5, buff);
+	Config.MIDIAutoDelay = SeachPara_Int((const char*)ini_title, "MIDIAutoDelay", 1, buff);
 
-	Config.VkeyScale = GetPrivateProfileInt((const char*)ini_title, "VkeyScale", 4, buff);
+	Config.VkeyScale = SeachPara_Int((const char*)ini_title, "VkeyScale", 4, buff);
 
-	Config.VbtnSwap = GetPrivateProfileInt((const char*)ini_title, "VbtnSwap", 0, buff);
+	Config.VbtnSwap = SeachPara_Int((const char*)ini_title, "VbtnSwap", 0, buff);
 
-	Config.JoyOrMouse = GetPrivateProfileInt((const char*)ini_title, "JoyOrMouse", 0, buff);
+	Config.JoyOrMouse = SeachPara_Int((const char*)ini_title, "JoyOrMouse", 0, buff);
 
-	Config.Joymode = GetPrivateProfileInt((const char*)ini_title, "JoyMode", 0, buff);
+	Config.Joymode = SeachPara_Int((const char*)ini_title, "JoyMode", 0, buff);
 
-	Config.HwJoyAxis[0] = GetPrivateProfileInt((const char*)ini_title, "HwJoyAxis0", 0, buff);
+	Config.HwJoyAxis[0] = SeachPara_Int((const char*)ini_title, "HwJoyAxis0", 0, buff);
 
-	Config.HwJoyAxis[1] = GetPrivateProfileInt((const char*)ini_title, "HwJoyAxis1", 1, buff);
+	Config.HwJoyAxis[1] = SeachPara_Int((const char*)ini_title, "HwJoyAxis1", 1, buff);
 
-	Config.HwJoyAxis[2] = GetPrivateProfileInt((const char*)ini_title, "HwJoyAxis2", 2, buff);
+	Config.HwJoyAxis[2] = SeachPara_Int((const char*)ini_title, "HwJoyAxis2", 2, buff);
 
-	Config.HwJoyHat = GetPrivateProfileInt((const char*)ini_title, "HwJoyHat", 0, buff);
+	Config.HwJoyHat = SeachPara_Int((const char*)ini_title, "HwJoyHat", 0, buff);
 
 	for (i = 0; i < 8; i++) {
 		sprintf(buf, "HwJoyBtn%d", i);
-		Config.HwJoyBtn[i] = GetPrivateProfileInt((const char*)ini_title, buf, i, buff);
+		Config.HwJoyBtn[i] = SeachPara_Int((const char*)ini_title, buf, i, buff);
 	}
 
-	Config.NoWaitMode = GetPrivateProfileInt((const char*)ini_title, "NoWaitMode", 0, buff);
+	Config.NoWaitMode = SeachPara_Int((const char*)ini_title, "NoWaitMode", 0, buff);
 
 	for (i=0; i<2; i++)
 	{
 		for (j=0; j<8; j++)
 		{
 			sprintf(buf, "Joy%dButton%d", i+1, j+1);
-			Config.JOY_BTN[i][j] = GetPrivateProfileInt((const char*)ini_title, buf, j, buff);
+			Config.JOY_BTN[i][j] = SeachPara_Int((const char*)ini_title, buf, j, buff);
 		}
 	}
 
 	for (i = 0; i < 2; i++) {
 		sprintf(buf, "FDD%d", i);
-		GetPrivateProfileString((const char*)ini_title, buf, "", (char *)Config.FDDImage[i], MAX_PATH, buff);
+		SeachPara_String((const char*)ini_title, buf, "", (char *)Config.FDDImage[i], MAX_PATH, buff);
 	}
 
 	for (i=0; i<16; i++)
 	{
 		sprintf(buf, "HDD%d", i);
-		GetPrivateProfileString((const char*)ini_title, buf, "", (char *)Config.HDImage[i], MAX_PATH, buff);
+		SeachPara_String((const char*)ini_title, buf, "", (char *)Config.HDImage[i], MAX_PATH, buff);
 	}
 	for (i=0; i<8; i++)
 	{
 		sprintf(buf, "SCSIEXHDD%02d", i);
-		GetPrivateProfileString((const char*)ini_title, buf, "", (char *)Config.SCSIEXHDImage[i], MAX_PATH, buff);
+		SeachPara_String((const char*)ini_title, buf, "", (char *)Config.SCSIEXHDImage[i], MAX_PATH, buff);
 	}
 
 	if(buff != NULL){

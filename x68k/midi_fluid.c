@@ -233,7 +233,7 @@ void MIDI_SetModule(void)
 
 // --- send short mess. ---
 uint32_t
-midiOutShortMsg( uint8_t messg0, uint8_t messg1 , uint8_t messg2)
+MIDI_SendPacket( uint8_t messg0, uint8_t messg1 , uint8_t messg2)
 {
 	int32_t val;
 
@@ -282,7 +282,7 @@ void midOutChg(uint32_t port_no, uint32_t bank)
 
 	/* select BANK CC20 LSB */
 	//uint32_t msg = ((bank << 16) | (0x20 << 8) | 0xb0);/*Bank select2*/
-	//midiOutShortMsg( msg);
+	//MIDI_SendPacket( msg);
 
 	return;
 }
@@ -297,7 +297,7 @@ void midInChg(uint32_t port_no)
 
 // --- MIDI Port close ---
 uint32_t
-midiOutClose()
+midiOutFluidClose()
 {
 
 	if(adriver)
@@ -418,7 +418,7 @@ void MIDI_Cleanup(void) {
 	  }
 
 	  if (Config.MIDI_SW && Config.MIDI_Reset)  MIDI_Reset();// りせっと〜
-	  midiOutClose();
+	  midiOutFluidClose();
 	  hOut = 0;
 	}
 	if (hIn) {
@@ -471,7 +471,7 @@ void  midi_data_out( uint8_t data )
       break;
     }
     if(Tx_ptr == (leng -1)){ // short message 
-      midiOutShortMsg( Tx_buff[0] , Tx_buff[1] , Tx_buff[2]);
+      MIDI_SendPacket( Tx_buff[0] , Tx_buff[1] , Tx_buff[2]);
       Tx_ptr = 1;
     }
     else{
