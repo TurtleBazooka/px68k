@@ -266,7 +266,7 @@ MKCGROMOBJS	  = $(addprefix $(OBJDIR)/, $(FILEIOOBJ))
 MKCGROMOBJS	 += $(addprefix $(OBJDIR)/, $(CGROMOBJS))
 
 OBJDIRS		= $(OBJDIR) $(OBJDIR)/m68000 $(OBJDIR)/m68000/c68k $(OBJDIR)/m68000/Musashi $(OBJDIR)/m68000/Musashi/softfloat \
-		  	$(OBJDIR)/fmgen $(OBJDIR)/win32api $(OBJDIR)/ymfm $(OBJDIR)/ymfm/src \
+		  	$(OBJDIR)/fmgen $(OBJDIR)/ymfm $(OBJDIR)/ymfm/src \
 		  	$(OBJDIR)/SDL $(OBJDIR)/SDL/tool $(OBJDIR)/SDL/SDL2 $(OBJDIR)/SDL/SDL3 \
 			$(OBJDIR)/x68k
 
@@ -289,9 +289,6 @@ $(OBJDIR)/fmgen/%.o: fmgen/%.cpp
 
 $(OBJDIR)/ymfm/src/%.o: ymfm/src/%.cpp
 		$(CXX) $(CXXFLAGS) -o $@ -c $<
-
-$(OBJDIR)/win32api/%.o: win32api/%.c
-		$(CC) $(CFLAGS) -o $@ -c $<
 
 $(OBJDIR)/x68k/%.o: x68k/%.c
 		$(CC) $(CFLAGS) -o $@ -c $<
